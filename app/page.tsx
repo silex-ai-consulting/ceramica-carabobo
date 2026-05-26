@@ -1,25 +1,21 @@
-import { Architects } from "@/components/sections/Architects";
-import { AiVisualizer } from "@/components/sections/AiVisualizer";
-import { Distributors } from "@/components/sections/Distributors";
-import { FeaturedCollections } from "@/components/sections/FeaturedCollections";
-import { Hero } from "@/components/sections/Hero";
-import { Manifesto } from "@/components/sections/Manifesto";
-import { Quality } from "@/components/sections/Quality";
-import { Social } from "@/components/sections/Social";
-import { Spaces } from "@/components/sections/Spaces";
+import { ContactSection } from "@/components/home/ContactSection";
+import { DesignAssistant } from "@/components/home/DesignAssistant";
+import { DistributorPreview } from "@/components/home/DistributorPreview";
+import { FeaturedShowcase } from "@/components/home/FeaturedShowcase";
+import { HeroSection } from "@/components/home/HeroSection";
+import { HistorySection } from "@/components/home/HistorySection";
+import { InspirationSection } from "@/components/home/InspirationSection";
 
 export default function Home() {
   return (
     <main>
-      <Hero />
-      <Manifesto />
-      <FeaturedCollections />
-      <Spaces />
-      <AiVisualizer />
-      <Architects />
-      <Quality />
-      <Distributors />
-      <Social />
+      <HeroSection />
+      <FeaturedShowcase />
+      <HistorySection />
+      <InspirationSection />
+      <DesignAssistant />
+      <DistributorPreview />
+      <ContactSection />
     </main>
   );
 }
