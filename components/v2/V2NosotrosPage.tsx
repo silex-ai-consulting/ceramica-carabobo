@@ -12,6 +12,20 @@ export function V2NosotrosPage() {
           <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-300">
             El V2 convierte la página institucional en un relato visual más estratégico: origen, proceso, permanencia y ambición de marca.
           </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+              <p className="font-heading text-3xl font-semibold text-white">1956</p>
+              <p className="mt-2 text-sm leading-7 text-stone-300">Inicio de una trayectoria industrial vinculada a superficies cerámicas en Venezuela.</p>
+            </div>
+            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+              <p className="font-heading text-3xl font-semibold text-white">Tecnología</p>
+              <p className="mt-2 text-sm leading-7 text-stone-300">Evolución productiva y actualización continua para sostener competitividad.</p>
+            </div>
+            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+              <p className="font-heading text-3xl font-semibold text-white">Calidad</p>
+              <p className="mt-2 text-sm leading-7 text-stone-300">Vocación de permanencia, consistencia y presencia comercial en el mercado.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -41,6 +55,20 @@ export function V2NosotrosPage() {
               ))}
             </div>
           </article>
+        </div>
+      </section>
+
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:pb-20">
+        <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
+          {[
+            "Trayectoria industrial con lectura contemporánea y foco comercial.",
+            "Del proceso productivo al lenguaje arquitectónico del producto.",
+            "Fabricación nacional con altos estándares y visión internacional."
+          ].map((item) => (
+            <article key={item} className="rounded-[28px] border border-white/10 bg-white/5 p-6">
+              <p className="text-sm leading-7 text-stone-300">{item}</p>
+            </article>
+          ))}
         </div>
       </section>
 

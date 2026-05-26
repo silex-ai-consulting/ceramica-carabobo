@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Calculator, Check, Search, SlidersHorizontal, X } from "lucide-react";
 import { productFinishes, productFormats, products, productStyles, productUses } from "@/data/catalog/products";
@@ -81,6 +82,20 @@ export function V2ProductsPage() {
           <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-300">
             Busca, filtra, compara, calcula consumo y prepara consultas con una interfaz más oscura, técnica y orientada a ventas.
           </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+              <p className="text-sm font-semibold text-white">Búsqueda y filtros</p>
+              <p className="mt-2 text-sm leading-7 text-stone-300">Encuentra rápidamente superficies por formato, acabado, uso y estilo.</p>
+            </div>
+            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+              <p className="text-sm font-semibold text-white">Consulta comercial</p>
+              <p className="mt-2 text-sm leading-7 text-stone-300">Cada referencia puede abrir cotización, disponibilidad y vista rápida con contexto.</p>
+            </div>
+            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+              <p className="text-sm font-semibold text-white">Apoyo a decisión</p>
+              <p className="mt-2 text-sm leading-7 text-stone-300">Calculadora, comparador y recomendaciones para orientar mejor la selección.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -129,7 +144,7 @@ export function V2ProductsPage() {
                 <Calculator className="h-4 w-4" />
                 Calculadora comercial
               </div>
-              <p className="mt-2 text-xs uppercase tracking-[0.24em] text-stone-500">Cálculo referencial para demostración comercial</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.24em] text-stone-500">Cálculo referencial para estimación inicial</p>
               <div className="mt-4 grid gap-3">
                 <select
                   value={calculatorProductId}
@@ -256,7 +271,7 @@ export function V2ProductsPage() {
           {compareProducts.length ? (
             <section className="mt-12 rounded-[34px] border border-white/10 bg-white/5 p-6">
               <h3 className="font-heading text-3xl font-semibold text-white">Comparador simple</h3>
-              <p className="mt-2 text-sm text-stone-400">Comparación demo basada en la data local disponible.</p>
+              <p className="mt-2 text-sm text-stone-400">Comparación referencial basada en la ficha comercial disponible.</p>
               <div className="mt-6 overflow-x-auto">
                 <table className="min-w-full text-left text-sm">
                   <thead>
@@ -283,6 +298,51 @@ export function V2ProductsPage() {
               </div>
             </section>
           ) : null}
+
+          <section className="mt-12 grid gap-5 lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="rounded-[32px] border border-white/10 bg-[linear-gradient(135deg,#171717_0%,#0d0d0d_72%)] p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f0b7b7]">Recomendaciones</p>
+              <h3 className="mt-3 font-heading text-3xl font-semibold text-white">
+                Sigue explorando formatos, estilos y superficies relacionadas.
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-stone-300">
+                El catálogo no termina en la búsqueda: estas referencias ayudan a abrir alternativas cercanas para especificación, venta o comparación rápida.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/contacto?intencion=producto"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-carabobo px-5 text-sm font-semibold text-white transition hover:bg-[#b40004]"
+                >
+                  Solicita una cotización
+                </Link>
+                <a
+                  href={buildWhatsAppLink("Hola, quiero orientación comercial para elegir productos de Cerámica Carabobo.")}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  Hablar con asesor
+                </a>
+              </div>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {products.slice(0, 3).map((product) => (
+                <article key={`recommended-${product.id}`} className="rounded-[28px] border border-white/10 bg-white/5 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-400">{product.collection}</p>
+                  <h4 className="mt-2 font-heading text-2xl font-semibold text-white">{product.name}</h4>
+                  <p className="mt-3 text-sm leading-7 text-stone-300">{product.description}</p>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(product)}
+                    className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Ver detalle
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </section>
 
@@ -392,9 +452,9 @@ function V2ProductModal({
             </div>
             {availabilityReady ? (
               <div className="mt-5 rounded-[24px] border border-carabobo/20 bg-carabobo/10 p-5">
-                <p className="text-sm font-semibold text-white">Solicitud preparada</p>
+                <p className="text-sm font-semibold text-white">Consulta lista para enviar</p>
                 <p className="mt-2 text-sm leading-7 text-stone-200">
-                  Aquí se integraría inventario en tiempo real. Por ahora puedes abrir WhatsApp con el producto ya contextualizado.
+                  Nuestro equipo comercial puede ayudarte a validar disponibilidad actual y orientar la mejor opción para tu proyecto.
                 </p>
                 <a
                   href={buildWhatsAppLink(`Hola, quiero consultar disponibilidad actual para ${product.name} (${product.format}) de Cerámica Carabobo.`)}

@@ -57,10 +57,10 @@ export function V2ContactPage({
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#f0b7b7]">Contacto V2</p>
           <h1 className="mt-5 max-w-5xl font-heading text-5xl font-semibold leading-[0.94] text-balance md:text-7xl">
-            Una página comercial elegante, preparada para convertir.
+            Una página comercial elegante, diseñada para convertir.
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-300">
-            Cotización, distribución, disponibilidad, soporte y visitas desde un mismo sistema local listo para conectarse después con CRM o agenda real.
+            Cotización, distribución, disponibilidad, soporte y visitas desde una experiencia comercial clara y ordenada.
           </p>
         </div>
       </section>
@@ -143,9 +143,9 @@ export function V2ContactPage({
             </div>
             {prepared ? (
               <div className="mt-6 rounded-[26px] border border-carabobo/20 bg-carabobo/10 p-5">
-                <p className="text-sm font-semibold text-white">Gracias, un asesor comercial te contactará</p>
+                <p className="text-sm font-semibold text-white">Tu solicitud quedó lista para atención comercial</p>
                 <p className="mt-2 text-sm leading-7 text-stone-200">
-                  Este estado es local y de demostración. Aquí se integraría CRM, agenda de visitas o automatización comercial real.
+                  Continúa por correo o WhatsApp y nuestro equipo tendrá el contexto necesario para dar seguimiento.
                 </p>
               </div>
             ) : null}

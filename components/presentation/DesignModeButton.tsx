@@ -14,23 +14,21 @@ export function DesignModeButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border border-stone-900/10 bg-white/95 px-4 py-3 text-sm font-semibold text-stone-900 shadow-soft backdrop-blur transition hover:border-carabobo/30 hover:text-carabobo"
+        className="fixed bottom-4 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#111111]/92 px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur transition hover:border-white/20 hover:bg-[#171717] sm:bottom-5 sm:left-5 sm:translate-x-0"
       >
-        <LayoutTemplate className="h-4 w-4" />
+        <LayoutTemplate className="h-4 w-4 text-[#f0b7b7]" />
         Ver diseños
       </button>
 
       {open ? (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 px-4 py-8">
-          <div className="max-h-full w-full max-w-6xl overflow-auto rounded-[34px] bg-[#f5f1eb] p-6 shadow-[0_40px_120px_rgba(0,0,0,0.35)] sm:p-8">
+        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 px-4 py-4 sm:items-center sm:py-8">
+          <div className="max-h-full w-full max-w-5xl overflow-auto rounded-[34px] bg-[#f4efe8] p-6 shadow-[0_40px_120px_rgba(0,0,0,0.35)] sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-carabobo">Modo presentación</p>
-                <h2 className="mt-3 font-heading text-4xl font-semibold text-stone-950">
-                  Navega entre los diseños disponibles
-                </h2>
+                <h2 className="mt-3 font-heading text-4xl font-semibold text-stone-950">Navega entre los diseños disponibles</h2>
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-600">
-                  Usa este panel o abre <Link href="/presentacion" className="font-semibold text-carabobo">/presentacion</Link> para comparar conceptos y saltar entre versiones completas.
+                  Abre la referencia externa, el V1 preservado y el V2 actual sin salir de la presentación. También puedes usar <Link href="/presentacion" className="font-semibold text-carabobo">/presentacion</Link> como sala principal.
                 </p>
               </div>
               <button

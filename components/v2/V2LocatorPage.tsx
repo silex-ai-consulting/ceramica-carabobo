@@ -30,7 +30,7 @@ export function V2LocatorPage() {
             Encuentra distribuidores con una experiencia tipo locator, no con una lista plana.
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-300">
-            El mapa se reemplaza por una capa visual premium lista para integrar Google Maps real más adelante.
+            Una experiencia de búsqueda y contacto diseñada para ubicar distribuidores de forma clara, rápida y comercial.
           </p>
         </div>
       </section>
@@ -38,12 +38,12 @@ export function V2LocatorPage() {
       <section className="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.72fr_1.28fr]">
           <div className="rounded-[34px] border border-white/10 bg-[linear-gradient(135deg,#181818_0%,#0d0d0d_75%)] p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f0b7b7]">Mapa conceptual</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f0b7b7]">Cobertura comercial</p>
             <h2 className="mt-4 font-heading text-4xl font-semibold text-balance md:text-5xl">
-              Aquí se integraría Google Maps real.
+              Una vista premium de la red de atención y distribución.
             </h2>
             <p className="mt-5 text-sm leading-7 text-stone-300">
-              Mientras tanto, el locator utiliza filtros reales, rutas a Google Maps y una visual premium para que la experiencia no parezca incompleta.
+              Filtra por estado y ciudad, abre la ruta en Google Maps y conecta al usuario con el punto de venta o con el equipo comercial.
             </p>
             <div className="mt-8 grid gap-3">
               {["Carabobo", "Distrito Capital", "Lara", "Miranda", "Táchira", "Bolívar"].map((item) => (

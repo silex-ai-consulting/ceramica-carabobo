@@ -125,7 +125,7 @@ export function V1EncuentranosPage() {
       <PageHero
         eyebrow="Encuéntranos"
         title="Ubica distribuidores por estado, ciudad y punto de atención."
-        copy="La experiencia V1 de distribuidores mejora la búsqueda, acelera el contacto y deja la base preparada para futuras integraciones con mapas."
+        copy="La experiencia V1 de distribuidores mejora la búsqueda y acelera el contacto comercial dentro de una estructura clara y funcional."
         chips={["Estados", "Ciudades", "Llamada", "Cómo llegar"]}
       />
       <DistributorDirectory />
