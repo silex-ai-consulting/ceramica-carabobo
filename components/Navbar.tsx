@@ -5,11 +5,16 @@ import Link from "next/link";
 import { Menu, PhoneCall, X } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useState } from "react";
-import { companyProfile, navItems } from "@/data/catalog/company";
+import { navItems } from "@/data/catalog/company";
 import { Button } from "@/components/ui/Button";
 import { buildWhatsAppLink } from "@/lib/commerce";
 
 export function Navbar() {
+  const v1NavItems = navItems.map((item) => ({
+    ...item,
+    href: item.href === "/" ? "/designs/v1" : `/designs/v1${item.href}`
+  }));
+
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
   const background = useTransform(scrollY, [0, 120], ["rgba(245,241,235,0)", "rgba(245,241,235,0.94)"]);
@@ -28,7 +33,7 @@ export function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
-          {navItems.map((item) => (
+          {v1NavItems.map((item) => (
             <Link key={item.href} href={item.href} className="text-sm text-stone-700 transition hover:text-carabobo">
               {item.label}
             </Link>
@@ -45,7 +50,7 @@ export function Navbar() {
             <PhoneCall className="h-4 w-4" />
             Cotizar
           </a>
-          <Button href={companyProfile.catalogHref} className="min-h-10 px-4">
+          <Button href="/designs/v1/productos" className="min-h-10 px-4">
             Ver catálogo
           </Button>
         </div>
@@ -66,7 +71,7 @@ export function Navbar() {
           className="mx-4 mb-4 rounded-[28px] border border-stone-900/10 bg-[#f6f2ed] p-4 shadow-soft backdrop-blur-xl lg:hidden"
         >
           <div className="grid gap-1">
-            {navItems.map((item) => (
+            {v1NavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -78,7 +83,7 @@ export function Navbar() {
             ))}
           </div>
           <div className="mt-4 grid gap-3">
-            <Button href="/productos" className="w-full">
+            <Button href="/designs/v1/productos" className="w-full">
               Ver catálogo
             </Button>
             <Button

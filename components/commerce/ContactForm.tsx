@@ -73,7 +73,7 @@ export function ContactForm({ compact = false, defaultInterest = "Solicitud come
           Preparar consulta
         </button>
         <a
-          href="/encuentranos"
+          href="/designs/v1/encuentranos"
           className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-900/10 px-5 text-sm font-semibold text-stone-900 transition hover:border-carabobo/30 hover:text-carabobo"
         >
           Encontrar distribuidor

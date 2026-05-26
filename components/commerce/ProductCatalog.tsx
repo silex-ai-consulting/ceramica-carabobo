@@ -343,7 +343,7 @@ function ProductDetailModal({
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="/contacto?intencion=producto"
+                href="/designs/v1/contacto?intencion=producto"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-stone-950 px-5 text-sm font-semibold text-white transition hover:bg-stone-800"
               >
                 Consultar disponibilidad

@@ -20,8 +20,8 @@ export function DistributorPreview() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/encuentranos">Buscar distribuidor</Button>
-              <Button href="/contacto?intencion=distribuidor" variant="secondary">
+              <Button href="/designs/v1/encuentranos">Buscar distribuidor</Button>
+              <Button href="/designs/v1/contacto?intencion=distribuidor" variant="secondary">
                 Quiero ser distribuidor
               </Button>
             </div>

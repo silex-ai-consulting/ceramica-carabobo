@@ -268,3 +268,5 @@ export const productUses = [
   "Exteriores",
   "Comercios"
 ] as const;
+
+export const productStyles = Array.from(new Set(products.map((product) => product.style))).sort();

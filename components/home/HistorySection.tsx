@@ -12,7 +12,7 @@ export function HistorySection() {
             title="Tradición industrial, evolución tecnológica y visión de largo plazo."
             copy="La historia de la marca no se cuenta como nostalgia, sino como prueba de permanencia, capacidad y adaptación."
           />
-          <Button href="/nosotros" className="mt-8">
+          <Button href="/designs/v1/nosotros" className="mt-8">
             Conocer la trayectoria
           </Button>
         </div>

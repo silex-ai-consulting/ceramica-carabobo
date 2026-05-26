@@ -31,13 +31,16 @@ export function HeroSection() {
             Una propuesta digital comercial para mostrar historia, catálogo, distribuidores y atención premium con una narrativa de industria, diseño y confianza.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button href="/productos">Ver catálogo</Button>
+            <Button href="/designs/v1/productos">Ver catálogo</Button>
             <Button
               href={buildWhatsAppLink("Hola, quiero cotizar productos de Cerámica Carabobo para mi proyecto.")}
               variant="dark"
               external
             >
               Cotizar por WhatsApp
+            </Button>
+            <Button href="/designs/v1/encuentranos" variant="dark">
+              Encontrar distribuidor
             </Button>
           </div>
         </div>

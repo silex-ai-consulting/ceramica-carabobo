@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { WhatsAppFloat } from "@/components/commerce/WhatsAppFloat";
+import { SiteChrome } from "@/components/SiteChrome";
 import { seoDefaults } from "@/data/catalog/company";
 
 export const metadata: Metadata = {
@@ -28,10 +26,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="es">
       <body>
         <SmoothScroll />
-        <Navbar />
+        <SiteChrome />
         {children}
-        <Footer />
-        <WhatsAppFloat />
       </body>
     </html>
   );

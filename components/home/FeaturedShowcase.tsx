@@ -52,7 +52,7 @@ export function FeaturedShowcase() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Button href="/productos" variant="dark" className="mt-7">
+            <Button href="/designs/v1/productos" variant="dark" className="mt-7">
               Explorar formatos
             </Button>
           </div>

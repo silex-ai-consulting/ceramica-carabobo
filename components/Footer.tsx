@@ -6,6 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { buildWhatsAppLink } from "@/lib/commerce";
 
 export function Footer() {
+  const v1NavItems = navItems.map((item) => ({
+    ...item,
+    href: item.href === "/" ? "/designs/v1" : `/designs/v1${item.href}`
+  }));
+
   return (
     <footer className="border-t border-stone-900/10 bg-[#111111] px-4 py-14 text-white sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.3fr_0.7fr_0.7fr]">
@@ -20,8 +25,8 @@ export function Footer() {
             Catálogo, asesoría comercial, distribuidores autorizados y una experiencia digital pensada para vender mejor.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button href="/productos">Ver catálogo</Button>
-            <Button href="/encuentranos" variant="dark">
+            <Button href="/designs/v1/productos">Ver catálogo</Button>
+            <Button href="/designs/v1/encuentranos" variant="dark">
               Distribuidores
             </Button>
           </div>
@@ -48,7 +53,7 @@ export function Footer() {
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-stone-400">Menú</p>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            {navItems.map((item) => (
+            {v1NavItems.map((item) => (
               <Link className="text-stone-300 transition hover:text-white" href={item.href} key={item.href}>
                 {item.label}
               </Link>
