@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { MapPin, PhoneCall, Search } from "lucide-react";
 import { distributors, distributorStates } from "@/data/catalog/distributors";
@@ -117,12 +118,12 @@ export function V2LocatorPage() {
                     >
                       WhatsApp
                     </a>
-                    <a
+                    <Link
                       href="/contacto?intencion=distribuidor"
                       className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
                     >
                       Quiero ser distribuidor
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}

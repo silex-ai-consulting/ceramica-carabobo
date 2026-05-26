@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { buildMailtoLink, buildWhatsAppLink } from "@/lib/commerce";
 import { cn } from "@/lib/utils";
@@ -72,12 +73,12 @@ export function ContactForm({ compact = false, defaultInterest = "Solicitud come
         >
           Preparar consulta
         </button>
-        <a
+        <Link
           href="/designs/v1/encuentranos"
           className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-900/10 px-5 text-sm font-semibold text-stone-900 transition hover:border-carabobo/30 hover:text-carabobo"
         >
           Encontrar distribuidor
-        </a>
+        </Link>
       </div>
       {ready ? (
         <div className="mt-6 rounded-[28px] border border-carabobo/10 bg-white p-5">

@@ -1,6 +1,44 @@
 import Link from "next/link";
-import { presentationDesigns } from "@/data/presentation/designs";
+import { Globe, Layers3, LayoutTemplate, MonitorPlay, PanelsTopLeft } from "lucide-react";
 import { PreviewFrame } from "@/components/presentation/PreviewFrame";
+import { presentationDesigns } from "@/data/presentation/designs";
+
+const quickAccess = [
+  {
+    label: "Diseño Original",
+    href: "/designs/original",
+    copy: "Abre la primera propuesta integrada en esta misma app."
+  },
+  {
+    label: "Diseño V1",
+    href: "/designs/v1",
+    copy: "Compara el concepto corporate premium preservado."
+  },
+  {
+    label: "Diseño V2",
+    href: "/",
+    copy: "Presenta la propuesta vanguardista actual."
+  }
+];
+
+const presentationSteps = [
+  {
+    title: "Abrir V2",
+    copy: "La propuesta principal vive en la raíz del proyecto y también estará pública en GitHub Pages."
+  },
+  {
+    title: "Abrir V1",
+    copy: "El concepto corporate premium sigue disponible en /designs/v1 con navegación completa."
+  },
+  {
+    title: "Abrir Diseño Original",
+    copy: "La primera propuesta queda preservada en /designs/original para comparar el punto de partida visual."
+  },
+  {
+    title: "Referencia oficial",
+    copy: "La web real se abre en una nueva pestaña desde ceramica-carabobo.com como contraste institucional."
+  }
+];
 
 export function PresentationHub() {
   return (
@@ -11,45 +49,106 @@ export function PresentationHub() {
           <div className="max-w-5xl">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-carabobo">Sala de presentación</p>
             <h1 className="mt-5 font-heading text-5xl font-semibold leading-[0.94] text-stone-950 md:text-7xl">
-              Compara la referencia original, el Diseño V1 y el Diseño V2 desde un mismo escenario.
+              Compara la web real, el Diseño Original, el Diseño V1 y el Diseño V2 desde un mismo escenario.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-600">
-              Esta ruta está pensada para una reunión comercial: abre cada experiencia completa, revisa productos, historia, locator y contacto sin hablar de ramas ni estructura técnica.
+              Esta ruta está pensada para reuniones comerciales: abre cada experiencia completa, navega producto, historia,
+              distribuidores y contacto sin depender de ramas ni de un entorno local específico.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="mt-10 grid gap-5 xl:grid-cols-[1.08fr_0.92fr]">
             <div className="rounded-[34px] bg-[#111111] p-7 text-white shadow-[0_35px_100px_rgba(0,0,0,0.2)]">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f0b7b7]">Cómo presentar</p>
-              <div className="mt-5 grid gap-4 md:grid-cols-3">
-                <div className="rounded-[24px] bg-white/5 p-5">
-                  <p className="font-heading text-2xl font-semibold">Abrir V2</p>
-                  <p className="mt-2 text-sm leading-7 text-stone-300">Usa `http://localhost:3000/` para mostrar la propuesta vanguardista actual.</p>
-                </div>
-                <div className="rounded-[24px] bg-white/5 p-5">
-                  <p className="font-heading text-2xl font-semibold">Abrir V1</p>
-                  <p className="mt-2 text-sm leading-7 text-stone-300">Usa `http://localhost:3000/designs/v1` para comparar la propuesta corporate premium.</p>
-                </div>
-                <div className="rounded-[24px] bg-white/5 p-5">
-                  <p className="font-heading text-2xl font-semibold">Referencia original</p>
-                  <p className="mt-2 text-sm leading-7 text-stone-300">Levanta la versión externa en `http://localhost:3001` para mostrar el punto de partida.</p>
-                </div>
+              <div className="flex items-center gap-3">
+                <MonitorPlay className="h-5 w-5 text-[#f0b7b7]" />
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#f0b7b7]">Cómo presentar</p>
+              </div>
+              <div className="mt-5 grid gap-4 md:grid-cols-2">
+                {presentationSteps.map((step) => (
+                  <div key={step.title} className="rounded-[24px] bg-white/5 p-5">
+                    <p className="font-heading text-2xl font-semibold">{step.title}</p>
+                    <p className="mt-2 text-sm leading-7 text-stone-300">{step.copy}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5 rounded-[24px] border border-white/10 bg-white/5 p-5 text-sm leading-7 text-stone-300">
+                V2, V1 y Diseño Original se ven desde la misma URL pública de GitHub Pages.
+                La referencia externa real se abre desde <span className="font-semibold text-white">ceramica-carabobo.com</span>.
+                Si quieres comparar una instancia vieja local, también puedes levantarla aparte en el puerto <span className="font-semibold text-white">3001</span>.
               </div>
             </div>
 
             <div className="rounded-[34px] border border-stone-900/10 bg-white p-7 shadow-soft">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-carabobo">Acceso rápido</p>
+              <div className="flex items-center gap-3">
+                <PanelsTopLeft className="h-5 w-5 text-carabobo" />
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-carabobo">Acceso rápido</p>
+              </div>
               <div className="mt-5 grid gap-3">
-                <Link href="/" className="rounded-[20px] border border-stone-900/10 px-4 py-3 text-sm font-semibold text-stone-800 transition hover:border-carabobo/30 hover:text-carabobo">
-                  Abrir V2 Home
-                </Link>
-                <Link href="/designs/v1" className="rounded-[20px] border border-stone-900/10 px-4 py-3 text-sm font-semibold text-stone-800 transition hover:border-carabobo/30 hover:text-carabobo">
-                  Abrir V1 Home
-                </Link>
-                <a href="http://localhost:3001" target="_blank" rel="noreferrer" className="rounded-[20px] border border-stone-900/10 px-4 py-3 text-sm font-semibold text-stone-800 transition hover:border-carabobo/30 hover:text-carabobo">
-                  Abrir referencia original
+                {quickAccess.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-[22px] border border-stone-900/10 px-4 py-4 transition hover:border-carabobo/30 hover:bg-[#fcfaf7]"
+                  >
+                    <p className="text-sm font-semibold text-stone-900">{item.label}</p>
+                    <p className="mt-1 text-sm leading-6 text-stone-600">{item.copy}</p>
+                  </Link>
+                ))}
+                <a
+                  href="https://ceramica-carabobo.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-[22px] border border-stone-900/10 px-4 py-4 transition hover:border-carabobo/30 hover:bg-[#fcfaf7]"
+                >
+                  <p className="text-sm font-semibold text-stone-900">Web real de referencia</p>
+                  <p className="mt-1 text-sm leading-6 text-stone-600">Abre el sitio oficial para contrastar contenido e identidad actual.</p>
                 </a>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-5 xl:grid-cols-3">
+            <div className="rounded-[28px] border border-stone-900/10 bg-white p-6 shadow-soft">
+              <div className="flex items-center gap-3">
+                <LayoutTemplate className="h-5 w-5 text-carabobo" />
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-carabobo">Cómo ver todos los diseños</p>
+              </div>
+              <div className="mt-5 space-y-3 text-sm leading-7 text-stone-600">
+                <p>
+                  <span className="font-semibold text-stone-900">V2:</span> en la raíz de la app y en la URL pública de GitHub Pages.
+                </p>
+                <p>
+                  <span className="font-semibold text-stone-900">V1:</span> disponible en <span className="font-mono text-xs">/designs/v1</span>.
+                </p>
+                <p>
+                  <span className="font-semibold text-stone-900">Diseño Original:</span> disponible en <span className="font-mono text-xs">/designs/original</span>.
+                </p>
+                <p>
+                  <span className="font-semibold text-stone-900">Referencia oficial:</span> abre la web real en una nueva pestaña.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-[28px] border border-stone-900/10 bg-white p-6 shadow-soft">
+              <div className="flex items-center gap-3">
+                <Layers3 className="h-5 w-5 text-carabobo" />
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-carabobo">GitHub Pages</p>
+              </div>
+              <p className="mt-5 text-sm leading-7 text-stone-600">
+                Esta demo queda preparada para export estático con rutas públicas unificadas bajo
+                <span className="ml-1 font-mono text-xs text-stone-900">/ceramica-carabobo</span>.
+              </p>
+            </div>
+
+            <div className="rounded-[28px] border border-stone-900/10 bg-white p-6 shadow-soft">
+              <div className="flex items-center gap-3">
+                <Globe className="h-5 w-5 text-carabobo" />
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-carabobo">Referencia local opcional</p>
+              </div>
+              <p className="mt-5 text-sm leading-7 text-stone-600">
+                Si durante la reunión quieres mostrar una instancia vieja local, puedes levantarla en el puerto
+                <span className="mx-1 font-mono text-xs text-stone-900">3001</span>, pero la demo pública ya no depende de localhost.
+              </p>
             </div>
           </div>
         </div>
@@ -59,7 +158,7 @@ export function PresentationHub() {
         <div className="mx-auto grid max-w-7xl gap-6">
           {presentationDesigns.map((design) => (
             <article key={design.id} className="rounded-[36px] border border-stone-900/10 bg-white p-6 shadow-soft sm:p-7">
-              <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+              <div className="grid gap-6 xl:grid-cols-[0.92fr_1.08fr]">
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div>

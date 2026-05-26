@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 import { Calculator, Check, Search, X } from "lucide-react";
 import { productFinishes, productFormats, products, productUses } from "@/data/catalog/products";
@@ -342,12 +343,12 @@ function ProductDetailModal({
               </ul>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
+              <Link
                 href="/designs/v1/contacto?intencion=producto"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-stone-950 px-5 text-sm font-semibold text-white transition hover:bg-stone-800"
               >
                 Consultar disponibilidad
-              </a>
+              </Link>
               <a
                 href={buildProductInquiry(product)}
                 target="_blank"

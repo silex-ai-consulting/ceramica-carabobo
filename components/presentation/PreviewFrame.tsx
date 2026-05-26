@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toPublicPath } from "@/lib/site";
 
 type PreviewFrameProps = {
   href: string;
@@ -12,6 +13,7 @@ type PreviewFrameProps = {
 export function PreviewFrame({ href, title, isExternal = false }: PreviewFrameProps) {
   const [loaded, setLoaded] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
+  const previewHref = isExternal ? href : toPublicPath(href);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -19,7 +21,7 @@ export function PreviewFrame({ href, title, isExternal = false }: PreviewFramePr
     }, 2600);
 
     return () => window.clearTimeout(timer);
-  }, [href]);
+  }, [previewHref]);
 
   return (
     <div className="relative overflow-hidden rounded-[26px] border border-stone-900/10 bg-[#111111]">
@@ -38,12 +40,12 @@ export function PreviewFrame({ href, title, isExternal = false }: PreviewFramePr
       ) : null}
 
       <iframe
-        key={href}
-        src={href}
+        key={previewHref}
+        src={previewHref}
         title={title}
         loading="lazy"
         onLoad={() => setLoaded(true)}
-        className="h-[320px] w-full bg-white md:h-[360px]"
+        className="h-[300px] w-full bg-white sm:h-[320px] md:h-[360px]"
       />
 
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-white/10 bg-black/65 px-4 py-3 backdrop-blur">

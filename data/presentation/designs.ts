@@ -19,27 +19,27 @@ export type PresentationDesign = {
 
 export const presentationDesigns: PresentationDesign[] = [
   {
-    id: "original-reference",
-    name: "Diseño original / referencia actual",
-    version: "Referencia externa",
-    concept: "Web original o versión vieja usada como referencia",
+    id: "original-concept",
+    name: "Diseño Original - Primera propuesta cargada",
+    version: "Original",
+    concept: "Concepto editorial oscuro y atmosférico",
     description:
-      "Referencia fuera de esta rama para comparar identidad, contenido base y contraste de evolución durante la presentación.",
-    status: "Disponible si el servidor en localhost:3001 está activo",
-    baseUrl: "http://localhost:3001",
+      "La primera dirección visual del proyecto, ahora preservada dentro de la misma app con navegación completa y accesible públicamente.",
+    status: "Integrado en esta app",
+    baseUrl: "/designs/original",
     routes: [
-      { label: "Inicio", path: "/" },
-      { label: "Productos", path: "/productos" },
-      { label: "Nosotros", path: "/nosotros" },
-      { label: "Encuéntranos", path: "/encuentranos" },
-      { label: "Contacto", path: "/contacto" }
+      { label: "Inicio", path: "/designs/original" },
+      { label: "Productos", path: "/designs/original/productos" },
+      { label: "Nosotros", path: "/designs/original/nosotros" },
+      { label: "Encuéntranos", path: "/designs/original/encuentranos" },
+      { label: "Contacto", path: "/designs/original/contacto" }
     ],
-    badge: "Referencia",
+    badge: "Preservado",
     notes: [
-      "Vive fuera de esta rama y no intenta cambiar Git desde la web.",
-      "Sirve para contextualizar el salto entre la referencia y los conceptos internos."
+      "Mantiene la estética con la que arrancó la propuesta antes de las iteraciones posteriores.",
+      "Ideal para mostrar el punto de partida conceptual ya integrado en la demo pública."
     ],
-    isExternal: true
+    isExternal: false
   },
   {
     id: "v1-corporate-premium",
@@ -47,7 +47,7 @@ export const presentationDesigns: PresentationDesign[] = [
     version: "V1",
     concept: "Propuesta corporativa premium, comercial y funcional",
     description:
-      "La versión V1 preservada dentro de esta misma app con navegación completa, catálogo, distribuidores, asistente y formularios.",
+      "La versión V1 preservada dentro de esta misma app con catálogo, distribuidores, asistente y formularios comerciales.",
     status: "Integrado en esta app",
     baseUrl: "/designs/v1",
     routes: [
@@ -59,8 +59,8 @@ export const presentationDesigns: PresentationDesign[] = [
     ],
     badge: "Integrado",
     notes: [
-      "Conserva la estética y la experiencia comercial previa dentro de la rama actual.",
-      "Permite comparar V1 y V2 sin salir del proyecto."
+      "Conserva la experiencia comercial anterior dentro de la rama actual.",
+      "Permite comparar estructura, copy y madurez comercial frente al V2."
     ],
     isExternal: false
   },
@@ -70,8 +70,8 @@ export const presentationDesigns: PresentationDesign[] = [
     version: "V2",
     concept: "Showroom digital industrial premium y cinematográfico",
     description:
-      "La nueva propuesta principal con un lenguaje visual más radical, oscuro, arquitectónico e interactivo.",
-    status: "Diseño actual en desarrollo",
+      "La propuesta principal actual con lenguaje más radical, oscuro, arquitectónico e interactivo para una demo comercial de alto impacto.",
+    status: "Diseño actual en esta rama",
     baseUrl: "/",
     routes: [
       { label: "Inicio", path: "/" },
@@ -80,11 +80,34 @@ export const presentationDesigns: PresentationDesign[] = [
       { label: "Encuéntranos", path: "/encuentranos" },
       { label: "Contacto", path: "/contacto" }
     ],
-    badge: "Activo",
+    badge: "Actual",
     notes: [
       "Usa las rutas principales del proyecto.",
-      "Pensado para presentar una evolución de marca mucho más vanguardista."
+      "Pensado para presentar una evolución de marca más comercial y escenográfica."
     ],
     isExternal: false
+  },
+  {
+    id: "real-reference",
+    name: "Web real de referencia",
+    version: "Referencia",
+    concept: "Sitio oficial de Cerámica Carabobo",
+    description:
+      "Referencia externa oficial para contrastar navegación, contenido y el salto visual entre la web real y las propuestas internas.",
+    status: "Disponible públicamente",
+    baseUrl: "https://ceramica-carabobo.com",
+    routes: [
+      { label: "Inicio", path: "/" },
+      { label: "Productos", path: "/productos/" },
+      { label: "Nosotros", path: "/nosotros/" },
+      { label: "Encuéntranos", path: "/encuentranos/" },
+      { label: "Contacto", path: "/contacto/" }
+    ],
+    badge: "Externo",
+    notes: [
+      "Abre la web oficial en una nueva pestaña para comparación directa.",
+      "Localmente todavía puedes levantar una versión vieja aparte en el puerto 3001 si necesitas esa referencia adicional."
+    ],
+    isExternal: true
   }
 ];

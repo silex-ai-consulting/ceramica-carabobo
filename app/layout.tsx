@@ -3,9 +3,10 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { SiteChrome } from "@/components/SiteChrome";
 import { seoDefaults } from "@/data/catalog/company";
+import { buildSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ceramica-carabobo.com"),
+  metadataBase: new URL(buildSiteUrl("/")),
   title: {
     default: seoDefaults.title,
     template: "%s | Cerámica Carabobo"
