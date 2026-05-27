@@ -17,7 +17,7 @@ export function DesignModeButton() {
         className="fixed bottom-4 left-1/2 z-50 inline-flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-white/12 bg-[#111111]/88 px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur transition hover:border-white/20 hover:bg-[#171717] sm:bottom-5 sm:left-5 sm:max-w-none sm:translate-x-0"
       >
         <LayoutTemplate className="h-4 w-4 text-[#f0b7b7]" />
-        Ver diseños
+        Ver disenos
       </button>
 
       {open ? (
@@ -25,17 +25,17 @@ export function DesignModeButton() {
           <div className="max-h-[min(92vh,920px)] w-full max-w-6xl overflow-auto rounded-[34px] bg-[#f4efe8] p-6 shadow-[0_40px_120px_rgba(0,0,0,0.35)] sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-carabobo">Modo presentación</p>
-                <h2 className="mt-3 font-heading text-4xl font-semibold text-stone-950">Navega entre los diseños disponibles</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-carabobo">Modo presentacion</p>
+                <h2 className="mt-3 font-heading text-4xl font-semibold text-stone-950">Navega entre los disenos disponibles</h2>
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-600">
-                  Abre la referencia oficial, el Diseño Original, el V1 preservado y el V2 actual sin salir de la demo.
-                  También puedes usar <Link href="/presentacion" className="font-semibold text-carabobo">/presentacion</Link> como sala principal.
+                  Abre la referencia oficial, el Diseno Original, el V1 preservado, el V2 actual y el nuevo V3 sin salir de la demo.
+                  Tambien puedes usar <Link href="/presentacion" className="font-semibold text-carabobo">/presentacion</Link> como sala principal.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Cerrar selector de diseños"
+                aria-label="Cerrar selector de disenos"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-stone-900/10 text-stone-900 transition hover:border-carabobo/30 hover:text-carabobo"
               >
                 <X className="h-5 w-5" />
@@ -96,7 +96,7 @@ export function DesignModeButton() {
                       rel="noreferrer"
                       className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-stone-950 px-5 text-sm font-semibold text-white transition hover:bg-stone-800"
                     >
-                      Abrir diseño completo
+                      Abrir diseno completo
                     </a>
                   ) : (
                     <Link
@@ -104,7 +104,7 @@ export function DesignModeButton() {
                       onClick={() => setOpen(false)}
                       className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-stone-950 px-5 text-sm font-semibold text-white transition hover:bg-stone-800"
                     >
-                      Abrir diseño completo
+                      Abrir diseno completo
                     </Link>
                   )}
                 </article>

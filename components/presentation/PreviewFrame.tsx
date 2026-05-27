@@ -13,7 +13,7 @@ type PreviewFrameProps = {
 export function PreviewFrame({ href, title, isExternal = false }: PreviewFrameProps) {
   const [loaded, setLoaded] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
-  const previewHref = isExternal ? href : toPublicPath(href);
+  const previewHref = isExternal ? href : toPublicPath(appendPreviewQuery(href));
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -44,8 +44,9 @@ export function PreviewFrame({ href, title, isExternal = false }: PreviewFramePr
         src={previewHref}
         title={title}
         loading="lazy"
+        scrolling="no"
         onLoad={() => setLoaded(true)}
-        className="h-[300px] w-full bg-white sm:h-[320px] md:h-[360px]"
+        className="h-[320px] w-full bg-white sm:h-[360px] md:h-[400px]"
       />
 
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-white/10 bg-black/65 px-4 py-3 backdrop-blur">
@@ -70,4 +71,12 @@ export function PreviewFrame({ href, title, isExternal = false }: PreviewFramePr
       </div>
     </div>
   );
+}
+
+function appendPreviewQuery(href: string) {
+  const [withoutHash, hash = ""] = href.split("#", 2);
+  const joiner = withoutHash.includes("?") ? "&" : "?";
+  const nextHref = `${withoutHash}${joiner}preview=true`;
+
+  return hash ? `${nextHref}#${hash}` : nextHref;
 }
