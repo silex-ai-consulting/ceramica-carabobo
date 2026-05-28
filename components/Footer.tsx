@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { companyProfile, navItems } from "@/data/catalog/company";
 import { Button } from "@/components/ui/Button";
 import { buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 export function Footer() {
   const v1NavItems = navItems.map((item) => ({
@@ -16,7 +17,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.3fr_0.7fr_0.7fr]">
         <div>
           <div className="relative mb-8 h-12 w-48">
-            <Image src="/images/logo-carabobo.png" alt="Cerámica Carabobo" fill className="object-contain object-left" />
+            <Image src={withBasePath("/images/logo-carabobo.png")} alt="Cerámica Carabobo" fill className="object-contain object-left" />
           </div>
           <h2 className="max-w-xl font-heading text-3xl font-semibold leading-tight text-white md:text-4xl">
             Plataforma comercial para una marca que sigue construyendo industria desde Venezuela.

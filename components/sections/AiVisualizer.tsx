@@ -3,6 +3,7 @@ import { UploadCloud, WandSparkles } from "lucide-react";
 import { collections } from "@/data/siteData";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { withBasePath } from "@/lib/site";
 
 export function AiVisualizer() {
   return (
@@ -53,9 +54,9 @@ export function AiVisualizer() {
                 </div>
               </div>
               <div className="relative min-h-[360px] overflow-hidden rounded-2xl">
-                <Image src="/images/zeus-cocina.png" alt="Before after visualizador" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+                <Image src={withBasePath("/images/zeus-cocina.png")} alt="Before after visualizador" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
                 <div className="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-warm/80">
-                  <Image src="/images/aragon-griggio.jpg" alt="Antes" fill className="object-cover grayscale" sizes="50vw" />
+                  <Image src={withBasePath("/images/aragon-griggio.jpg")} alt="Antes" fill className="object-cover grayscale" sizes="50vw" />
                   <span className="absolute left-4 top-4 rounded-full bg-obsidian/70 px-3 py-1 text-xs text-warm">Antes</span>
                 </div>
                 <span className="absolute right-4 top-4 rounded-full bg-warm px-3 py-1 text-xs font-semibold text-obsidian">Después</span>

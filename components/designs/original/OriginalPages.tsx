@@ -12,6 +12,7 @@ import { companyProfile, timeline } from "@/data/catalog/company";
 import { distributors } from "@/data/catalog/distributors";
 import { products } from "@/data/catalog/products";
 import { buildMailtoLink, buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 const originalBase = "/designs/original";
 
@@ -74,7 +75,7 @@ function OriginalHero() {
     <section className="noise relative min-h-screen overflow-hidden bg-obsidian">
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-cipres.jpg"
+          src={withBasePath("/images/hero-cipres.jpg")}
           alt="Ambiente con revestimientos Cerámica Carabobo"
           fill
           priority
@@ -255,9 +256,9 @@ function OriginalAiPanel() {
               </div>
             </div>
             <div className="relative min-h-[360px] overflow-hidden rounded-2xl">
-              <Image src="/images/zeus-cocina.png" alt="Visualización de ambiente cerámico" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+              <Image src={withBasePath("/images/zeus-cocina.png")} alt="Visualización de ambiente cerámico" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
               <div className="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-warm/80">
-                <Image src="/images/aragon-griggio.jpg" alt="Ambiente base" fill className="object-cover grayscale" sizes="50vw" />
+                <Image src={withBasePath("/images/aragon-griggio.jpg")} alt="Ambiente base" fill className="object-cover grayscale" sizes="50vw" />
                 <span className="absolute left-4 top-4 rounded-full bg-obsidian/70 px-3 py-1 text-xs text-warm">Base</span>
               </div>
               <span className="absolute right-4 top-4 rounded-full bg-warm px-3 py-1 text-xs font-semibold text-obsidian">Selección</span>
@@ -525,7 +526,7 @@ export function OriginalNosotrosPage() {
               </div>
             </article>
             <article className="relative min-h-[420px] overflow-hidden rounded-[28px]">
-              <Image src="/images/hero-cipres.jpg" alt="Cerámica Carabobo tradición industrial" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+              <Image src={withBasePath("/images/hero-cipres.jpg")} alt="Cerámica Carabobo tradición industrial" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-7 text-warm">
                 <p className="text-xs font-semibold uppercase tracking-[0.26em] text-travertine">Experiencia Cerámica Carabobo</p>

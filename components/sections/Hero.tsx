@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { withBasePath } from "@/lib/site";
 
 const chips = ["Diseño", "Textura", "Precisión", "Venezuela"];
 
@@ -14,7 +15,7 @@ export function Hero() {
     <section className="noise relative min-h-screen overflow-hidden bg-obsidian">
       <motion.div style={{ y }} className="absolute inset-0">
         <Image
-          src="/images/hero-cipres.jpg"
+          src={withBasePath("/images/hero-cipres.jpg")}
           alt="Ambiente con revestimientos Cerámica Carabobo"
           fill
           priority

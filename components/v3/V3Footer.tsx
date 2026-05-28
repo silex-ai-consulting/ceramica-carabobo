@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { companyProfile } from "@/data/catalog/company";
 import { buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 const navItems = [
   { label: "Inicio", href: "/designs/v3" },
@@ -18,7 +19,7 @@ export function V3Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
         <div>
           <div className="relative mb-8 h-12 w-48">
-            <Image src="/images/logo-carabobo.png" alt="Ceramica Carabobo" fill className="object-contain object-left" />
+            <Image src={withBasePath("/images/logo-carabobo.png")} alt="Ceramica Carabobo" fill className="object-contain object-left" />
           </div>
           <div className="inline-flex rounded-full border border-[#b00000]/15 bg-[#fffdf8] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#b00000]">
             Anniversary Commercial Concept
@@ -85,7 +86,7 @@ export function V3Footer() {
             href="/presentacion"
             className="mt-5 inline-flex text-sm font-semibold text-[#b00000] transition hover:text-[#7a0000]"
           >
-            Volver a ver todos los disenos
+            Volver a ver todos los diseños
           </Link>
         </div>
       </div>

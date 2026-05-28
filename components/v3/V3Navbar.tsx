@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, MessageCircleMore, X } from "lucide-react";
 import { useState } from "react";
 import { buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 const navItems = [
   { label: "Inicio", href: "/designs/v3" },
@@ -23,7 +24,7 @@ export function V3Navbar() {
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/designs/v3" className="flex items-center gap-3" aria-label="Ceramica Carabobo V3">
           <span className="relative h-9 w-36 overflow-hidden">
-            <Image src="/images/logo-carabobo.png" alt="Ceramica Carabobo" fill className="object-contain object-left" priority />
+            <Image src={withBasePath("/images/logo-carabobo.png")} alt="Ceramica Carabobo" fill className="object-contain object-left" priority />
           </span>
           <span className="hidden rounded-full border border-[#b00000]/15 bg-[#fff4ef] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#b00000] sm:inline-flex">
             70 aniversario · alcance cotizado

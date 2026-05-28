@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useState } from "react";
 import { companyProfile, navItems } from "@/data/catalog/company";
 import { buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 export function V2Navbar() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export function V2Navbar() {
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="Cerámica Carabobo">
           <span className="relative h-9 w-36 overflow-hidden">
-            <Image src="/images/logo-carabobo.png" alt="Cerámica Carabobo" fill className="object-contain object-left" priority />
+            <Image src={withBasePath("/images/logo-carabobo.png")} alt="Cerámica Carabobo" fill className="object-contain object-left" priority />
           </span>
         </Link>
 

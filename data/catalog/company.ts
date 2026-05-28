@@ -10,6 +10,7 @@ import {
   Warehouse
 } from "lucide-react";
 import type { Environment, InspirationItem, NavItem, TimelineEvent } from "@/data/catalog/types";
+import { withBasePath } from "@/lib/site";
 
 export const navItems: NavItem[] = [
   { label: "Inicio", href: "/" },
@@ -152,37 +153,37 @@ export const inspirationGallery: InspirationItem[] = [
   {
     name: "Baños serenos",
     environment: "Baño",
-    image: "/images/hydra-sala.png",
+    image: withBasePath("/images/hydra-sala.png"),
     description: "Tonos de piedra y lectura sofisticada para baños con sensación hotelera."
   },
   {
     name: "Cocinas luminosas",
     environment: "Cocina",
-    image: "/images/zeus-cocina.png",
+    image: withBasePath("/images/zeus-cocina.png"),
     description: "Superficies limpias, resistentes y fáciles de integrar con mobiliario contemporáneo."
   },
   {
     name: "Salas con calidez material",
     environment: "Sala",
-    image: "/images/nogal-sala.png",
+    image: withBasePath("/images/nogal-sala.png"),
     description: "Vetas tipo madera y porcelánicos con escala para elevar espacios sociales."
   },
   {
     name: "Exteriores de larga vida",
     environment: "Exterior",
-    image: "/images/aragon-griggio.jpg",
+    image: withBasePath("/images/aragon-griggio.jpg"),
     description: "Texturas minerales y acabados sobrios para terrazas, accesos y zonas abiertas."
   },
   {
     name: "Fachadas contemporáneas",
     environment: "Fachada",
-    image: "/images/hero-cipres.jpg",
+    image: withBasePath("/images/hero-cipres.jpg"),
     description: "Grandes piezas y tonos neutros para una primera impresión de alto valor."
   },
   {
     name: "Comercios que venden mejor",
     environment: "Comercio",
-    image: "/images/hero-cipres.jpg",
+    image: withBasePath("/images/hero-cipres.jpg"),
     description: "Revestimientos con orden visual, limpieza y una presencia comercial convincente."
   }
 ];

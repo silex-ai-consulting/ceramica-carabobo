@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { companyProfile } from "@/data/catalog/company";
 import { Button } from "@/components/ui/Button";
 import { buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 const footerLinks = [
   { label: "Inicio", href: "/designs/original" },
@@ -19,7 +20,7 @@ export function OriginalFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.25fr_0.75fr_0.85fr]">
         <div>
           <div className="relative mb-8 h-12 w-48">
-            <Image src="/images/logo-carabobo.png" alt="Cerámica Carabobo" fill className="object-contain object-left" />
+            <Image src={withBasePath("/images/logo-carabobo.png")} alt="Cerámica Carabobo" fill className="object-contain object-left" />
           </div>
           <h2 className="max-w-xl font-heading text-3xl font-semibold leading-tight text-warm md:text-4xl">
             La primera propuesta que transformó la marca en una experiencia digital más atmosférica.

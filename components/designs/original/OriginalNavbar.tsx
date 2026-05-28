@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useState } from "react";
 import { buildWhatsAppLink } from "@/lib/commerce";
 import { Button } from "@/components/ui/Button";
+import { withBasePath } from "@/lib/site";
 
 const originalNavItems = [
   { label: "Inicio", href: "/designs/original" },
@@ -30,7 +31,7 @@ export function OriginalNavbar() {
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/designs/original" className="flex items-center gap-3" aria-label="Cerámica Carabobo diseño original">
           <span className="relative h-9 w-36 overflow-hidden">
-            <Image src="/images/logo-carabobo.png" alt="Cerámica Carabobo" fill className="object-contain object-left" priority />
+            <Image src={withBasePath("/images/logo-carabobo.png")} alt="Cerámica Carabobo" fill className="object-contain object-left" priority />
           </span>
         </Link>
 

@@ -15,6 +15,7 @@ import {
   SunMedium,
   WandSparkles
 } from "lucide-react";
+import { withBasePath } from "@/lib/site";
 
 export const navItems = [
   { label: "Inicio", href: "/" },
@@ -41,7 +42,7 @@ export const collections = [
   {
     name: "Zeus",
     slug: "zeus",
-    image: "/images/zeus-cocina.png",
+    image: withBasePath("/images/zeus-cocina.png"),
     tone: "Piedra clara, luminosa y precisa",
     spaces: ["Cocinas", "Baños", "Comercios"],
     description:
@@ -52,7 +53,7 @@ export const collections = [
   {
     name: "Nogal",
     slug: "nogal",
-    image: "/images/nogal-sala.png",
+    image: withBasePath("/images/nogal-sala.png"),
     tone: "Madera cálida con lectura contemporánea",
     spaces: ["Salas", "Exteriores", "Fachadas"],
     description:
@@ -63,7 +64,7 @@ export const collections = [
   {
     name: "Hydra",
     slug: "hydra",
-    image: "/images/hydra-sala.png",
+    image: withBasePath("/images/hydra-sala.png"),
     tone: "Mármol oscuro de expresión sofisticada",
     spaces: ["Baños", "Comercios", "Salas"],
     description:
@@ -74,12 +75,12 @@ export const collections = [
 ];
 
 export const spaces = [
-  { name: "Cocinas", icon: ChefHat, image: "/images/zeus-cocina.png", copy: "Superficies luminosas, resistentes y fáciles de combinar con mobiliario contemporáneo." },
-  { name: "Baños", icon: Bath, image: "/images/hydra-sala.png", copy: "Texturas que convierten rutinas diarias en ambientes limpios, táctiles y memorables." },
-  { name: "Salas", icon: Home, image: "/images/nogal-sala.png", copy: "Revestimientos que aportan escala, continuidad visual y una sensación cálida de arquitectura interior." },
-  { name: "Fachadas", icon: Landmark, image: "/images/aragon-griggio.jpg", copy: "Lecturas minerales e industriales para renovar la primera impresión de un proyecto." },
-  { name: "Comercios", icon: Store, image: "/images/hero-cipres.jpg", copy: "Materialidad durable para experiencias comerciales con identidad, orden y presencia." },
-  { name: "Exteriores", icon: SunMedium, image: "/images/aragon-griggio.jpg", copy: "Acabados sobrios para terrazas, accesos y zonas abiertas con carácter permanente." }
+  { name: "Cocinas", icon: ChefHat, image: withBasePath("/images/zeus-cocina.png"), copy: "Superficies luminosas, resistentes y fáciles de combinar con mobiliario contemporáneo." },
+  { name: "Baños", icon: Bath, image: withBasePath("/images/hydra-sala.png"), copy: "Texturas que convierten rutinas diarias en ambientes limpios, táctiles y memorables." },
+  { name: "Salas", icon: Home, image: withBasePath("/images/nogal-sala.png"), copy: "Revestimientos que aportan escala, continuidad visual y una sensación cálida de arquitectura interior." },
+  { name: "Fachadas", icon: Landmark, image: withBasePath("/images/aragon-griggio.jpg"), copy: "Lecturas minerales e industriales para renovar la primera impresión de un proyecto." },
+  { name: "Comercios", icon: Store, image: withBasePath("/images/hero-cipres.jpg"), copy: "Materialidad durable para experiencias comerciales con identidad, orden y presencia." },
+  { name: "Exteriores", icon: SunMedium, image: withBasePath("/images/aragon-griggio.jpg"), copy: "Acabados sobrios para terrazas, accesos y zonas abiertas con carácter permanente." }
 ];
 
 export const pillars = [

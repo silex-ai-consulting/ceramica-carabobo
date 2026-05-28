@@ -2,13 +2,14 @@ import Image from "next/image";
 import { homeMetrics } from "@/data/catalog/company";
 import { Button } from "@/components/ui/Button";
 import { buildWhatsAppLink } from "@/lib/commerce";
+import { withBasePath } from "@/lib/site";
 
 export function HeroSection() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#111111] px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-cipres.jpg"
+          src={withBasePath("/images/hero-cipres.jpg")}
           alt="Ambiente arquitectónico con piezas de Cerámica Carabobo"
           fill
           priority

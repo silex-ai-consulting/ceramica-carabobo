@@ -21,6 +21,7 @@ import {
   getDesignRecommendations,
   type AssistantPriority
 } from "@/lib/design-assistant";
+import { withBasePath } from "@/lib/site";
 import type { Environment, StylePreference } from "@/data/catalog/types";
 
 const styleOptions: StylePreference[] = [
@@ -93,7 +94,7 @@ export function V2HomePage() {
       <section className="relative min-h-screen overflow-hidden px-4 pb-20 pt-28 sm:px-6 lg:px-8 lg:pt-32">
         <div className="absolute inset-0">
           <Image
-            src="/images/hero-cipres.jpg"
+            src={withBasePath("/images/hero-cipres.jpg")}
             alt="Showroom arquitectónico Cerámica Carabobo"
             fill
             priority
@@ -235,7 +236,7 @@ export function V2HomePage() {
               <div className="grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
                 <div className="relative overflow-hidden rounded-[26px] border border-white/10">
                   <Image
-                    src="/images/zeus-cocina.png"
+                    src={withBasePath("/images/zeus-cocina.png")}
                     alt="Vista destacada del catálogo Cerámica Carabobo"
                     width={960}
                     height={760}

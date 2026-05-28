@@ -43,23 +43,23 @@ type ContactMotive = (typeof v3ContactMotives)[number];
 
 export const v3Metadata = {
   home: {
-    title: "Diseno V3",
-    description: "Diseno V3 Anniversary Commercial Concept con paleta clara, enfoque comercial y alcance visible."
+    title: "Diseño V3",
+    description: "Diseño V3 Anniversary Commercial Concept con paleta clara, enfoque comercial y alcance visible."
   },
   products: {
-    title: "Diseno V3 Productos",
+    title: "Diseño V3 Productos",
     description: "Catalogo V3 con series, categorias, formatos, fichas de producto y Serie Venezuela."
   },
   about: {
-    title: "Diseno V3 Nosotros",
+    title: "Diseño V3 Nosotros",
     description: "Nosotros V3 con timeline, video institucional y narrativa de 70 aniversario."
   },
   locator: {
-    title: "Diseno V3 Encuentranos",
+    title: "Diseño V3 Encuéntranos",
     description: "Encuentranos V3 con buscador, filtros, locator visual y acciones comerciales."
   },
   contact: {
-    title: "Diseno V3 Contacto",
+    title: "Diseño V3 Contacto",
     description: "Contacto V3 con formulario comercial, motivos claros y acciones de conversion."
   }
 } as const;
@@ -124,7 +124,7 @@ export function V3HomePage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#b00000]/20 bg-[#fff4ef] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#b00000] shadow-[0_12px_30px_rgba(176,0,0,0.08)]">
                 <Star className="h-3.5 w-3.5" />
-                Diseno V3 · Anniversary Commercial Concept
+                Diseño V3 · Anniversary Commercial Concept
               </div>
               <h1 className="mt-6 max-w-5xl font-heading text-[clamp(3rem,7vw,6.2rem)] font-semibold leading-[0.9] text-balance text-[#0e0e0e]">
                 70 anos construyendo hogares, industria y diseno ceramico desde Venezuela.

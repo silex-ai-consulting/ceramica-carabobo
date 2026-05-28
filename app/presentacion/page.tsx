@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PresentationHub } from "@/components/presentation/PresentationHub";
 
 export const metadata: Metadata = {
-  title: "Presentacion",
+  title: "Presentación",
   description:
-    "Dashboard para abrir la web real de referencia, el Diseno Original, el Diseno V1, el Diseno V2 y el nuevo Diseno V3."
+    "Presentación comercial para comparar la web actual, el Diseño Original, el Diseño V1, el Diseño V2 y el Diseño V3."
 };
 
 export default function PresentacionPage() {
