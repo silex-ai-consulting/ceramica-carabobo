@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+import { SiteChrome } from "@/components/SiteChrome";
+import { seoDefaults } from "@/data/catalog/company";
+import { buildSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Cerámica Carabobo | Superficies arquitectónicas venezolanas",
-  description:
-    "Rediseño premium para Cerámica Carabobo: revestimientos cerámicos hechos en Venezuela con estándares internacionales.",
-  metadataBase: new URL("https://ceramica-carabobo.com")
+  metadataBase: new URL(buildSiteUrl("/")),
+  title: {
+    default: seoDefaults.title,
+    template: "%s | Cerámica Carabobo"
+  },
+  description: seoDefaults.description,
+  keywords: seoDefaults.keywords,
+  openGraph: {
+    title: seoDefaults.title,
+    description: seoDefaults.description,
+    siteName: "Cerámica Carabobo",
+    locale: "es_VE",
+    type: "website"
+  }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="es">
       <body>
         <SmoothScroll />
-        <Navbar />
+        <SiteChrome />
         {children}
-        <Footer />
       </body>
     </html>
   );
